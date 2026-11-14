@@ -306,8 +306,9 @@
         </div>
 
         <div class="field" id="f-wish">
-          <label class="lbl" for="in-wish" data-i18n-html="wishLbl">Lời chúc <span class="opt">(Nếu có)</span></label>
+          <label class="lbl" for="in-wish" data-i18n-html="wishLbl">Lời chúc</label>
           <textarea class="textarea" id="in-wish" name="wish" data-i18n-ph="wishPh" placeholder="Gửi đôi lời yêu thương tới tụi mình…"></textarea>
+          <p class="err" data-i18n="wishErr">Bạn gửi tụi mình đôi lời chúc nhé.</p>
         </div>
 
         <button class="btn btn-primary btn-block" type="submit" id="submitBtn" data-i18n="submit">Gửi lời chúc</button>
@@ -355,7 +356,8 @@
       nameLbl: "Tên của bạn",
       namePh: "Nhập tên của bạn",
       nameErr: "Bạn cho tụi mình xin tên nhé.",
-      wishLbl: 'Lời chúc <span class="opt">(Nếu có)</span>',
+      wishErr: "Bạn gửi tụi mình đôi lời chúc nhé.",
+      wishLbl: 'Lời chúc',
       wishPh: "Gửi đôi lời yêu thương tới tụi mình…",
       submit: "Gửi lời chúc",
       sending: "Đang gửi…",
@@ -381,7 +383,8 @@
       nameLbl: "Your name",
       namePh: "Enter your name",
       nameErr: "Please let us know your name.",
-      wishLbl: 'Your wishes <span class="opt">(optional)</span>',
+      wishErr: "Please leave us a few words.",
+      wishLbl: 'Your wishes',
       wishPh: "Share a few warm words with us…",
       submit: "Send wishes",
       sending: "Sending…",
@@ -448,11 +451,13 @@
   function validate() {
     var ok = true;
     if (!val("name")) { setInvalid("f-name", true); ok = false; } else setInvalid("f-name", false);
+    if (!val("wish")) { setInvalid("f-wish", true); ok = false; } else setInvalid("f-wish", false);
     return ok;
   }
 
   form.addEventListener("input", function (e) {
     if (e.target.name === "name" && e.target.value.trim()) setInvalid("f-name", false);
+    if (e.target.name === "wish" && e.target.value.trim()) setInvalid("f-wish", false);
   });
 
   function buildSummary(d) {
