@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Báo hỷ · Thư & Tuấn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  /* Thư báo hỷ Thư & Tuấn — rút gọn từ thiệp cưới: chỉ báo tin + gửi lời chúc,
+     có chuyển ngữ VI/EN. Font Inter + Imperial Script, tông xám trung tính. */
+  :root {
+    color-scheme: light;
+    --bg:        #faf7f1;
+    --ink:       #0a0a0a;
+    --ink-2:     #1e1e1e;
+    --grey:      #737373;
+    --grey-ph:   #a3a3a3;
+    --fg:        #3a2a2d;
+    --red:       #ae2b32;
+    --red-deep:  #8a2027;
+    --gold:      #b08a52;
+    --line:      #d4d4d4;
+    --ring:      rgba(174, 43, 50, .32);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='pn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pn)' opacity='0.13'/%3E%3C/svg%3E");
+    --font-script: "Imperial Script", "Brush Script MT", cursive;
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body {
+    margin: 0;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image: var(--grain);
+    background-repeat: repeat;
+  }
+
+  /* ---- language bar (ghim trên đầu) ---- */
+  .langbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: flex-end; align-items: center; gap: 2px;
+    padding: 10px max(14px, env(safe-area-inset-right, 0px)) 10px 14px;
+    background: rgba(250,247,241,.82);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(174,43,50,.08);
+  }
+  .lang-btn {
+    background: none; border: 0; font-family: inherit;
+    font-size: 13px; font-weight: 600; letter-spacing: .08em;
+    color: var(--grey); cursor: pointer; padding: 4px 9px; border-radius: 999px;
+    transition: color .15s, background .15s;
+  }
+  .lang-btn:hover { color: var(--red); }
+  .lang-btn.is-active { color: var(--red); background: rgba(174,43,50,.08); }
+  .lang-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+  .lang-sep { color: var(--line); font-size: 13px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 84px max(16px, env(safe-area-inset-left, 0px)) 40px;
+  }
+  .paper { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .paper { animation: none; } }
+
+  .rule { width: 70px; height: 1px; background: var(--red); border: 0; margin: 32px auto; }
+
+  .eyebrow {
+    text-align: center;
+    font-family: var(--font-sans); font-weight: 300;
+    font-size: 14px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--grey); margin: 0;
+  }
+  .sec-title {
+    text-align: center;
+    font-family: var(--font-sans); font-weight: 600;
+    color: var(--ink-2);
+    font-size: 16px; letter-spacing: .05em; text-transform: uppercase;
+    margin: 0;
+  }
+  .sec-sub {
+    text-align: center; color: var(--grey);
+    font-size: 14px; line-height: 1.6; margin: 0 auto;
+  }
+  .script-name {
+    text-align: center;
+    font-family: var(--font-script); font-weight: 400;
+    color: var(--red); line-height: 1.05; margin: 0;
+    white-space: nowrap;
+  }
+  .amp { font-family: var(--font-script); color: #a3a3a3; margin: 0 .04em; }
+  .script-name.red .amp { color: var(--red); }
+
+  .hero { text-align: center; padding-bottom: 24px; }
+  .hero-art {
+    display: block; width: 100%; max-width: 100%; height: auto;
+    margin: -14px auto -22px;
+  }
+  .photo {
+    width: calc(80% + 26px);
+    max-width: 460px;
+    margin: 12px auto 0;
+    border-radius: 8px; overflow: hidden;
+    border: 1px solid rgba(0,0,0,.06);
+    box-shadow: 0 14px 30px -18px rgba(0,0,0,.4);
+    background: #fff;
+  }
+  .photo img { display: block; width: 100%; height: auto; aspect-ratio: 256 / 221; object-fit: cover; }
+
+  .hero .eyebrow { margin-top: 32px; }
+  .hero .names { margin-top: 8px; font-size: 58px; }
+  .hero-date {
+    font-family: var(--font-sans);
+    font-weight: 300; font-size: 20px; letter-spacing: .15em; line-height: 1.4;
+    color: var(--ink); margin: 8px 0 0; font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .countdown-sec { padding: 24px 0; }
+  .cd-cap {
+    text-align: center;
+    font-size: 16px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--ink-2); margin: 0;
+  }
+  .countdown { display: flex; gap: 8px; justify-content: center; margin: 16px auto 0; }
+  .cd-tile { width: 59px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .cd-n { font-size: 28px; font-weight: 300; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cd-l { font-size: 10px; font-weight: 500; letter-spacing: .10em; text-transform: uppercase; color: var(--grey); }
+  .cd-done { text-align: center; color: var(--red); font-family: var(--font-script); font-size: 30px; line-height: 1.2; margin: 0; }
+
+  .announce { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 16px; }
+  .info-icon { display: block; width: 80px; height: 80px; }
+  .announce .sec-sub { max-width: 42ch; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: inherit; font-size: 16px; font-weight: 600; letter-spacing: .05em; line-height: 1;
+    padding: 0 22px; height: 45px;
+    border-radius: 9999px; border: 1px solid transparent;
+    cursor: pointer; text-decoration: none;
+    transition: background .18s, transform .06s, box-shadow .18s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-primary:hover { background: var(--red-deep); }
+  .btn-primary:disabled { opacity: .6; cursor: default; }
+  .btn-outline { background: transparent; color: var(--red); border-color: var(--line); }
+  .btn-outline:hover { background: #f3eee5; border-color: var(--red); }
+  .btn-block { width: 100%; }
+
+  form { margin: 18px 0 0; }
+  .field { margin-bottom: 24px; }
+  .lbl { display: block; font-size: 16px; font-weight: 400; line-height: 1.5; margin-bottom: 8px; color: var(--ink); }
+  .lbl .opt { color: var(--grey); font-weight: 400; }
+  .input, .textarea {
+    width: 100%; font-family: inherit; font-size: 16px; color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    transition: border-color .15s, box-shadow .15s, color .15s;
+  }
+  .input { height: 48px; padding: 0 16px; }
+  .textarea { min-height: 100px; resize: vertical; line-height: 1.5; padding: 12px 16px; }
+  .input::placeholder, .textarea::placeholder { color: var(--grey-ph); }
+  .input:focus, .textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--ring); }
+  .err { color: #c0392b; font-size: 12.5px; margin-top: 6px; display: none; }
+  .field.invalid .err { display: block; }
+  .field.invalid .input, .field.invalid .textarea { border-color: #c0392b; }
+
+  .success { text-align: center; margin: 18px 0 0; }
+  .success .success-icon { margin: 0 auto 14px; }
+  .success h3 { font-family: var(--font-sans); font-weight: 600; color: var(--red); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; }
+  .success p { color: var(--grey); margin: 0 0 18px; }
+  .summary { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; margin-bottom: 18px; }
+  .summary div { display: flex; justify-content: space-between; gap: 14px; padding: 3px 0; }
+  .summary div span:first-child { color: var(--grey); }
+  .summary div span:last-child { font-weight: 600; text-align: right; color: var(--ink); }
+  .summary .wish { display: block; }
+  .summary .wish span { display: block; text-align: left; font-weight: 400; margin-top: 4px; color: var(--fg); font-style: italic; }
+  .success .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+  .foot { text-align: center; padding: 0 16px; }
+  .foot .sign { color: var(--grey); font-size: 16px; line-height: 1.5; margin: 0; }
+  .foot .mono { font-size: 32px; margin: 8px 0 0; }
+
+  @media (min-width: 768px) {
+    html, body {
+      background:
+        var(--grain),
+        radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,.7), transparent 60%),
+        radial-gradient(90% 60% at 50% 115%, rgba(176,138,82,.12), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+    body { padding: 56px 24px; }
+    .wrap {
+      max-width: 560px;
+      background: var(--grain), #fffdf8;
+      border: 1px solid rgba(174,43,50,.12);
+      border-radius: 28px;
+      box-shadow: 0 1px 0 rgba(255,255,255,.7) inset,
+                  0 40px 90px -45px rgba(74,17,32,.4);
+      padding: 84px 32px 48px;
+      position: relative;
+    }
+    .wrap::before {
+      content: ""; position: absolute; inset: 14px;
+      border: 1px solid rgba(176,138,82,.35); border-radius: 18px;
+      pointer-events: none;
+    }
+    .paper { position: relative; }
+  }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .wrap { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .paper { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE SWITCH (pinned top) -->
+<div class="langbar" role="group" aria-label="Language">
+  <button class="lang-btn is-active" data-lang="vi" type="button">VI</button>
+  <span class="lang-sep" aria-hidden="true">/</span>
+  <button class="lang-btn" data-lang="en" type="button">EN</button>
+</div>
+
+<div class="wrap">
+  <main class="paper">
+
+    <!-- HERO -->
+    <section class="hero">
+      <img class="hero-art" src="these-kids.svg" alt="These kids are getting married" width="343" height="162">
+      <div class="photo">
+        <img src="couple.jpg" alt="Thư &amp; Tuấn">
+      </div>
+      <p class="eyebrow" data-i18n="eyebrow">Tin hỷ</p>
+      <div class="names script-name">Thư <span class="amp">&amp;</span> Tuấn</div>
+      <p class="hero-date" data-i18n="heroDate">13.12.2026</p>
+    </section>
+
+    <hr class="rule">
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-sec">
+      <p class="cd-cap" data-i18n="cdCap">Đếm ngược tới ngày chung đôi</p>
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="cd-tile"><span class="cd-n" id="cd-d">—</span><span class="cd-l" data-i18n="cdD">Ngày</span></div>
+        <div class="cd-tile"><span class="cd-n" id="cd-h">—</span><span class="cd-l" data-i18n="cdH">Giờ</span></div>
+        <div class="cd-tile"><span class="cd-n" id="cd-m">—</span><span class="cd-l" data-i18n="cdM">Phút</span></div>
+        <div class="cd-tile"><span class="cd-n" id="cd-s">—</span><span class="cd-l" data-i18n="cdS">Giây</span></div>
+      </div>
+      <p class="cd-done" id="cdDone" data-i18n="cdDone" hidden>Hôm nay là ngày trọng đại của tụi mình!</p>
+    </section>
+
+    <hr class="rule">
+
+    <!-- ANNOUNCEMENT -->
+    <section class="announce">
+      <img class="info-icon" src="party-gate.svg" alt="" width="80" height="80">
+      <p class="sec-title" data-i18n="annTitle">Tụi mình về chung một nhà</p>
+      <p class="sec-sub" data-i18n="annSub">Tụi mình xin hân hoan báo tin vui: Thư &amp; Tuấn sẽ chính thức về chung một nhà vào ngày 13.12.2026. Dù ở gần hay xa, một lời chúc phúc từ bạn cũng là niềm hạnh phúc lớn lao với tụi mình.</p>
+    </section>
+
+    <hr class="rule">
+
+    <!-- WISHES -->
+    <section>
+      <div id="wishIntro">
+        <h2 class="sec-title" data-i18n="wishTitle">Gửi lời chúc</h2>
+        <p class="sec-sub" style="margin-top:8px" data-i18n="wishSub">Để lại đôi lời chúc phúc, tụi mình sẽ trân trọng giữ mãi nhé!</p>
+      </div>
+
+      <form id="wishForm" novalidate>
+        <div class="field" id="f-name">
+          <label class="lbl" for="in-name" data-i18n="nameLbl">Tên của bạn</label>
+          <input class="input" id="in-name" name="name" type="text" autocomplete="name" data-i18n-ph="namePh" placeholder="Nhập tên của bạn">
+          <p class="err" data-i18n="nameErr">Bạn cho tụi mình xin tên nhé.</p>
+        </div>
+
+        <div class="field" id="f-wish">
+          <label class="lbl" for="in-wish" data-i18n-html="wishLbl">Lời chúc <span class="opt">(Nếu có)</span></label>
+          <textarea class="textarea" id="in-wish" name="wish" data-i18n-ph="wishPh" placeholder="Gửi đôi lời yêu thương tới tụi mình…"></textarea>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="submitBtn" data-i18n="submit">Gửi lời chúc</button>
+      </form>
+
+      <div class="success" id="success" hidden>
+        <img class="info-icon success-icon" src="paper-shoot.svg" alt="" width="80" height="80">
+        <h3 data-i18n="okTitle">Cảm ơn bạn thật nhiều!</h3>
+        <p id="successMsg" data-i18n="okMsg">Tụi mình đã nhận được lời chúc của bạn.</p>
+        <div class="summary" id="summary"></div>
+        <div class="actions">
+          <button class="btn btn-outline" id="againBtn" type="button" data-i18n="again">Gửi lời chúc khác</button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- FOOTER -->
+    <footer class="foot">
+      <p class="sign" data-i18n="footSign">Cảm ơn bạn đã chung vui cùng tụi mình!</p>
+      <div class="mono script-name red">Thư <span class="amp">&amp;</span> Tuấn</div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var I18N = {
+    vi: {
+      title: "Báo hỷ · Thư & Tuấn",
+      eyebrow: "Tin hỷ",
+      heroDate: "13.12.2026",
+      cdCap: "Đếm ngược tới ngày chung đôi",
+      cdD: "Ngày", cdH: "Giờ", cdM: "Phút", cdS: "Giây",
+      cdDone: "Hôm nay là ngày trọng đại của tụi mình!",
+      annTitle: "Tụi mình về chung một nhà",
+      annSub: "Tụi mình xin hân hoan báo tin vui: Thư & Tuấn sẽ chính thức về chung một nhà vào ngày 13.12.2026. Dù ở gần hay xa, một lời chúc phúc từ bạn cũng là niềm hạnh phúc lớn lao với tụi mình.",
+      wishTitle: "Gửi lời chúc",
+      wishSub: "Để lại đôi lời chúc phúc, tụi mình sẽ trân trọng giữ mãi nhé!",
+      nameLbl: "Tên của bạn",
+      namePh: "Nhập tên của bạn",
+      nameErr: "Bạn cho tụi mình xin tên nhé.",
+      wishLbl: 'Lời chúc <span class="opt">(Nếu có)</span>',
+      wishPh: "Gửi đôi lời yêu thương tới tụi mình…",
+      submit: "Gửi lời chúc",
+      sending: "Đang gửi…",
+      okTitle: "Cảm ơn bạn thật nhiều!",
+      okMsg: "Tụi mình đã nhận được lời chúc của bạn.",
+      sumName: "Tên của bạn",
+      sumWish: "Lời chúc",
+      again: "Gửi lời chúc khác",
+      footSign: "Cảm ơn bạn đã chung vui cùng tụi mình!"
+    },
+    en: {
+      title: "Wedding Announcement · Thư & Tuấn",
+      eyebrow: "Happy news",
+      heroDate: "13.12.2026",
+      cdCap: "Counting down to our big day",
+      cdD: "Days", cdH: "Hours", cdM: "Mins", cdS: "Secs",
+      cdDone: "Today is our big day!",
+      annTitle: "We're getting married",
+      annSub: "We're delighted to share our happy news: Thư & Tuấn will be getting married on 13 Dec 2026. Near or far, your blessing would mean the world to us.",
+      wishTitle: "Send your wishes",
+      wishSub: "Leave us a few words — we'll treasure every one!",
+      nameLbl: "Your name",
+      namePh: "Enter your name",
+      nameErr: "Please let us know your name.",
+      wishLbl: 'Your wishes <span class="opt">(optional)</span>',
+      wishPh: "Share a few warm words with us…",
+      submit: "Send wishes",
+      sending: "Sending…",
+      okTitle: "Thank you so much!",
+      okMsg: "We've received your lovely wishes.",
+      sumName: "Your name",
+      sumWish: "Your wishes",
+      again: "Send another",
+      footSign: "Thank you for sharing our joy!"
+    }
+  };
+
+  var currentLang = "vi";
+  try { var saved = localStorage.getItem("baohy_lang"); if (saved && I18N[saved]) currentLang = saved; } catch (e) {}
+
+  var form = document.getElementById("wishForm");
+  var successEl = document.getElementById("success");
+  var lastRecord = null;
+
+  function t() { return I18N[currentLang] || I18N.vi; }
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = "vi";
+    currentLang = lang;
+    var dict = I18N[lang];
+    document.documentElement.lang = lang;
+    document.title = dict.title;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (dict[k] != null) el.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-html");
+      if (dict[k] != null) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-ph");
+      if (dict[k] != null) el.setAttribute("placeholder", dict[k]);
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-lang") === lang);
+    });
+
+    var btn = document.getElementById("submitBtn");
+    if (btn && !btn.disabled) btn.textContent = dict.submit;
+
+    if (lastRecord && !successEl.hidden) {
+      buildSummary(lastRecord);
+      document.getElementById("successMsg").textContent = dict.okMsg;
+    }
+
+    try { localStorage.setItem("baohy_lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+  });
+
+  function setInvalid(id, bad) { document.getElementById(id).classList.toggle("invalid", bad); }
+  function val(name) { var el = form.elements[name]; return el ? (el.value || "").trim() : ""; }
+
+  function validate() {
+    var ok = true;
+    if (!val("name")) { setInvalid("f-name", true); ok = false; } else setInvalid("f-name", false);
+    return ok;
+  }
+
+  form.addEventListener("input", function (e) {
+    if (e.target.name === "name" && e.target.value.trim()) setInvalid("f-name", false);
+  });
+
+  function buildSummary(d) {
+    var dict = t();
+    var box = document.getElementById("summary");
+    box.innerHTML = "";
+    var r = document.createElement("div");
+    var a = document.createElement("span"); a.textContent = dict.sumName;
+    var b = document.createElement("span"); b.textContent = d.name;
+    r.appendChild(a); r.appendChild(b); box.appendChild(r);
+    if (d.wish) {
+      var w = document.createElement("div"); w.className = "wish";
+      var wa = document.createElement("span"); wa.textContent = dict.sumWish;
+      var wb = document.createElement("span"); wb.textContent = "“" + d.wish + "”";
+      w.appendChild(wa); w.appendChild(wb); box.appendChild(w);
+    }
+  }
+
+  function showSuccess(d) {
+    buildSummary(d);
+    document.getElementById("successMsg").textContent = t().okMsg;
+    var intro = document.getElementById("wishIntro"); if (intro) intro.hidden = true;
+    form.hidden = true; successEl.hidden = false;
+    successEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  /* ====================================================================
+     GOOGLE SHEET — dán link /exec của Apps Script (tab "Lời chúc") vào giữa "".
+     Để trống thì bản demo chỉ hiện lời cảm ơn, chưa ghi vào Sheet.
+     ==================================================================== */
+  var WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzo18ERDePghRfPSMYY02XzBVsuYSYtlgVJZ8fG9G8qRCLsRKQXPJGP4h-OTnVE18OC/exec";
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validate()) {
+      var bad = form.querySelector(".field.invalid");
+      if (bad) bad.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    var d = { name: val("name"), wish: val("wish"), lang: currentLang, at: new Date().toISOString() };
+    lastRecord = d;
+
+    if (WEBAPP_URL) {
+      try {
+        fetch(WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: new URLSearchParams({ type: "wish", name: d.name, wish: d.wish, lang: d.lang, at: d.at }).toString()
+        }).catch(function () {});
+      } catch (e2) {}
+    }
+
+    var btn = document.getElementById("submitBtn");
+    btn.disabled = true; btn.textContent = t().sending;
+    setTimeout(function () {
+      showSuccess(d);
+      btn.disabled = false; btn.textContent = t().submit;
+    }, 350);
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function () {
+    form.reset();
+    setInvalid("f-name", false);
+    successEl.hidden = true; form.hidden = false;
+    var intro = document.getElementById("wishIntro"); if (intro) intro.hidden = false;
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  /* ---------- Đếm ngược tới 11:00, 13/12/2026 (giờ Việt Nam) ---------- */
+  (function countdown() {
+    var target = new Date("2026-12-13T11:00:00+07:00").getTime();
+    var box = document.getElementById("countdown");
+    var done = document.getElementById("cdDone");
+    var elD = document.getElementById("cd-d"), elH = document.getElementById("cd-h"),
+        elM = document.getElementById("cd-m"), elS = document.getElementById("cd-s");
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    var timer;
+    function tick() {
+      var diff = target - Date.now();
+      if (diff <= 0) { box.hidden = true; done.hidden = false; if (timer) clearInterval(timer); return; }
+      elD.textContent = Math.floor(diff / 86400000);
+      elH.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      elM.textContent = pad(Math.floor((diff % 3600000) / 60000));
+      elS.textContent = pad(Math.floor((diff % 60000) / 1000));
+    }
+    tick(); timer = setInterval(tick, 1000);
+  })();
+
+  applyLang(currentLang);
+})();
+</script>
+
+</body>
+</html>
