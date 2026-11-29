@@ -151,9 +151,12 @@
   .announce-photo svg { width: 38px; height: 38px; opacity: .7; }
   .announce-photo span { font-size: 13px; letter-spacing: .04em; }
   /* khi đổi sang ảnh thật: <img class="announce-photo is-img" src="..."> */
-  .announce-photo.is-img { display: block; padding: 0; border-style: solid; overflow: hidden;
-    aspect-ratio: 3 / 4; object-position: center top;
-    border-color: rgba(0,0,0,.06); object-fit: cover; box-shadow: 0 14px 30px -18px rgba(0,0,0,.4); }
+  /* ảnh thật: tràn hết chiều ngang khối nội dung, giữ nguyên tỉ lệ gốc (không crop) */
+  .announce-photo.is-img { display: block; padding: 0; overflow: hidden;
+    width: calc(100% + 32px); max-width: none; margin: 4px -16px 0;
+    aspect-ratio: auto; height: auto;
+    border: 1px solid rgba(0,0,0,.06); border-radius: 10px;
+    box-shadow: 0 14px 30px -18px rgba(0,0,0,.4); }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -392,8 +395,20 @@
     }
   };
 
-  var currentLang = "vi";
+  // Ưu tiên lựa chọn khách đã lưu; nếu chưa có thì theo ngôn ngữ của thiết bị
+  // (máy để tiếng Việt → VI, còn lại → EN).
+  var currentLang = "";
   try { var saved = localStorage.getItem("baohy_lang"); if (saved && I18N[saved]) currentLang = saved; } catch (e) {}
+  if (!currentLang) {
+    var devLangs = (navigator.languages && navigator.languages.length)
+      ? navigator.languages : [navigator.language || navigator.userLanguage || "vi"];
+    currentLang = "en";
+    for (var di = 0; di < devLangs.length; di++) {
+      var dc = String(devLangs[di] || "").toLowerCase();
+      if (dc.indexOf("vi") === 0) { currentLang = "vi"; break; }
+      if (dc.indexOf("en") === 0) { currentLang = "en"; break; }
+    }
+  }
 
   var form = document.getElementById("wishForm");
   var successEl = document.getElementById("success");
@@ -432,12 +447,15 @@
       buildSummary(lastRecord);
       document.getElementById("successMsg").textContent = dict.okMsg;
     }
-
-    try { localStorage.setItem("baohy_lang", lang); } catch (e) {}
   }
 
   document.querySelectorAll(".lang-btn").forEach(function (b) {
-    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-lang");
+      applyLang(lang);
+      // chỉ ghi nhớ khi khách chủ động chọn (để mặc định vẫn theo device)
+      try { localStorage.setItem("baohy_lang", lang); } catch (e) {}
+    });
   });
 
   function setInvalid(id, bad) { document.getElementById(id).classList.toggle("invalid", bad); }
